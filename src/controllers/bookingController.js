@@ -37,3 +37,12 @@ export const cancel = async (req, res) => {
   const updated = await cancelBooking({ bookingId: id, requester: req.user });
   res.json({ booking: updated });
 };
+
+export const getAllBookings = async (req, res) => {
+  const bookings = await Booking.find()
+    .populate('user', 'name email')
+    .populate('movie', 'title')
+    .sort({ createdAt: -1 });
+
+  res.json({ data: bookings });
+};
